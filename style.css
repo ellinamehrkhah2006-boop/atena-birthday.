@@ -867,3 +867,150 @@ footer {
     transition: none;
   }
 }
+/* =================================
+   ENVELOPE REDESIGN — REAL LETTERS
+================================= */
+
+.envelope {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: var(--envelope-color);
+  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(65, 53, 38, 0.12);
+}
+
+/* Letter hidden inside when closed */
+
+.letter-paper {
+  position: absolute;
+  left: 7%;
+  bottom: 8px;
+  width: 86%;
+  min-height: 145px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(15px);
+  background: #FFFCF6;
+  color: #26364F;
+  box-shadow: 0 5px 15px rgba(50, 40, 30, 0.15);
+  transition:
+    transform 0.75s cubic-bezier(.2,.8,.2,1),
+    opacity 0.4s ease;
+}
+
+/* Front pocket */
+
+.envelope-body {
+  position: absolute;
+  inset: auto 0 0;
+  height: 115px;
+  z-index: 3;
+  background: var(--envelope-color);
+  clip-path: polygon(
+    0 0,
+    50% 57%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Triangular opening flap */
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105px;
+  z-index: 4;
+  background: var(--flap-color);
+  clip-path: polygon(0 0, 100% 0, 50% 95%);
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 0.65s ease;
+}
+
+/* Small decorative seal */
+
+.envelope::after {
+  content: "✦";
+  position: absolute;
+  z-index: 5;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 29px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F7EBDD;
+  border: 1px solid rgba(85, 92, 67, 0.35);
+  color: #C87555;
+  font-size: 15px;
+  transition: opacity 0.3s ease;
+}
+
+/* Open animation */
+
+.envelope-card.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 2;
+}
+
+.envelope-card.is-open .letter-paper {
+  opacity: 1;
+  transform: translateY(-105px);
+  z-index: 6;
+}
+
+.envelope-card.is-open .envelope::after {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =================================
+   PAGE NAVIGATION — OPPOSITE SIDES
+================================= */
+
+.page-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+.nav-button {
+  flex: 0 0 auto;
+}
+
+.previous {
+  margin-right: auto;
+}
+
+.next {
+  margin-left: auto;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  .page-navigation {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav-button {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 14px 12px;
+  }
+
+  .envelope-card.is-open .letter-paper {
+    transform: translateY(-105px);
+  }
+}
