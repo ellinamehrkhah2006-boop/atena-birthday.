@@ -53,3 +53,38 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+/* =====================================
+   THE ATENA EFFECT — ACCORDION
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const notes = document.querySelectorAll(".folded-note");
+
+  notes.forEach((note) => {
+
+    const trigger = note.querySelector(".note-trigger");
+
+    trigger.addEventListener("click", () => {
+
+      const isAlreadyOpen = note.classList.contains("is-open");
+
+      // Close every note first
+      notes.forEach((item) => {
+        item.classList.remove("is-open");
+
+        const button = item.querySelector(".note-trigger");
+        button.setAttribute("aria-expanded", "false");
+      });
+
+      // Open the selected note
+      if (!isAlreadyOpen) {
+        note.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+
+    });
+
+  });
+
+});
