@@ -111,3 +111,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+/* =====================================
+   PAGE 06 — EXHIBITION INTERACTIONS
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const exhibition = document.querySelector(".exhibition-page");
+
+  if (!exhibition) return;
+
+  const artworks = exhibition.querySelectorAll(".artwork");
+
+  artworks.forEach((artwork) => {
+
+    const curtain = artwork.querySelector(".velvet-curtain");
+
+    if (!curtain) return;
+
+    curtain.addEventListener("click", () => {
+
+      if (artwork.classList.contains("revealed")) return;
+
+      curtain.classList.add("is-open");
+      artwork.classList.add("revealed");
+
+      curtain.setAttribute("aria-expanded", "true");
+
+    });
+
+  });
+
+});
