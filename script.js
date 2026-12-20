@@ -88,3 +88,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+/* =====================================
+   19 WISHES — BALLOON INTERACTION
+===================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const balloons = document.querySelectorAll(".wish-balloon");
+
+  balloons.forEach((balloon) => {
+    balloon.addEventListener("click", () => {
+      const wasOpen = balloon.classList.contains("is-floating");
+
+      balloons.forEach((item) => {
+        item.classList.remove("is-floating");
+        item.setAttribute("aria-expanded", "false");
+      });
+
+      if (!wasOpen) {
+        balloon.classList.add("is-floating");
+        balloon.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+});
