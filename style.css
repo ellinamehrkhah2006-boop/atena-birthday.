@@ -406,3 +406,15 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+.cover.loaded .hero,
+.cover.loaded .welcome,
+.cover.loaded .enter-button,
+.cover.loaded footer {
+  animation: pageReveal 0.8s ease both;
+}
+
+.cover.leaving {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
