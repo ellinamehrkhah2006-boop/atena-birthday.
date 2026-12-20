@@ -1393,3 +1393,401 @@ footer {
     transition: none;
   }
 }
+/* =====================================
+   19 WISHES — BALLOON BOUQUET
+===================================== */
+
+.wishes-page {
+  background: #F7EBDD;
+  color: #26364F;
+  font-family: "DM Sans", sans-serif;
+}
+
+.wishes-container {
+  width: min(100% - 36px, 950px);
+  margin: 0 auto;
+  padding: 30px 0 45px;
+}
+
+/* HEADER */
+
+.wishes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(85, 92, 67, 0.25);
+  color: #555C43;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* INTRO */
+
+.wishes-intro {
+  text-align: center;
+  padding: 55px 0 30px;
+}
+
+.wishes-chapter {
+  color: #C87555;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.wishes-intro h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 7vw, 55px);
+  font-weight: 500;
+  color: #26364F;
+  margin: 0 0 14px;
+}
+
+.wishes-subtitle {
+  color: #77705F;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.wishes-instruction {
+  color: #C87555;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  margin-top: 20px;
+}
+
+/* BALLOON DISPLAY */
+
+.balloon-display {
+  width: 100%;
+  position: relative;
+  padding-top: 35px;
+  padding-bottom: 15px;
+  overflow: visible;
+}
+
+.balloon-bouquet {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  align-items: flex-start;
+  gap: 0;
+  padding: 20px 4px 0;
+  isolation: isolate;
+}
+
+/* BALLOON BUTTON */
+
+.wish-balloon {
+  --balloon-color: #EFB77F;
+  --balloon-dark: #D99D64;
+
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: -5px -5px 0;
+  width: 20%;
+  height: 190px;
+  flex: 0 0 20%;
+  position: relative;
+  cursor: pointer;
+  z-index: 1;
+  transition:
+    transform 0.7s cubic-bezier(.2,.8,.2,1),
+    z-index 0s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wish-balloon:focus-visible {
+  outline: 2px solid #26364F;
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* BALLOON SHAPE */
+
+.balloon-shape {
+  width: 100%;
+  max-width: 145px;
+  height: 155px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 50% 50% 46% 46% / 43% 43% 55% 55%;
+  background:
+    radial-gradient(
+      ellipse at 30% 23%,
+      rgba(255,255,255,0.65) 0%,
+      rgba(255,255,255,0.2) 12%,
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      var(--balloon-color),
+      var(--balloon-dark)
+    );
+  box-shadow:
+    inset -7px -9px 15px rgba(80, 55, 35, 0.1),
+    inset 5px 5px 12px rgba(255,255,255,0.22),
+    0 7px 13px rgba(65, 53, 38, 0.1);
+  transition:
+    width 0.7s ease,
+    height 0.7s ease,
+    border-radius 0.7s ease,
+    box-shadow 0.7s ease;
+}
+
+/* BALLOON KNOT */
+
+.balloon-shape::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13px;
+  height: 12px;
+  background: var(--balloon-dark);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* BALLOON NUMBER */
+
+.balloon-number {
+  color: rgba(38, 54, 79, 0.65);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+
+/* HIDDEN WISH */
+
+.balloon-message {
+  display: none;
+  opacity: 0;
+}
+
+/* BALLOON STRINGS */
+
+.balloon-string {
+  display: block;
+  width: 1px;
+  height: 70px;
+  background: rgba(85, 92, 67, 0.48);
+  margin: 0 auto;
+  position: relative;
+}
+
+.balloon-string::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #A6AD91;
+}
+
+/* BALLOON COLORS */
+
+.balloon-01 { --balloon-color: #EFB77F; --balloon-dark: #D99D64; }
+.balloon-02 { --balloon-color: #D9A69A; --balloon-dark: #C58D80; }
+.balloon-03 { --balloon-color: #A6AD91; --balloon-dark: #899477; }
+.balloon-04 { --balloon-color: #F1D99B; --balloon-dark: #DCC17C; }
+.balloon-05 { --balloon-color: #E9C9AF; --balloon-dark: #D5AC8B; }
+.balloon-06 { --balloon-color: #CED3BD; --balloon-dark: #ADB79A; }
+.balloon-07 { --balloon-color: #C87555; --balloon-dark: #AD6045; }
+.balloon-08 { --balloon-color: #E6B8A7; --balloon-dark: #D19B89; }
+.balloon-09 { --balloon-color: #D6D9C6; --balloon-dark: #B9C1A7; }
+.balloon-10 { --balloon-color: #F0CC9F; --balloon-dark: #DDB27F; }
+.balloon-11 { --balloon-color: #A6AD91; --balloon-dark: #899477; }
+.balloon-12 { --balloon-color: #E8B9A5; --balloon-dark: #D49B85; }
+.balloon-13 { --balloon-color: #F1D99B; --balloon-dark: #DCC17C; }
+.balloon-14 { --balloon-color: #D5D9C5; --balloon-dark: #B4BDA1; }
+.balloon-15 { --balloon-color: #EFB77F; --balloon-dark: #D99D64; }
+.balloon-16 { --balloon-color: #D9A69A; --balloon-dark: #C58D80; }
+.balloon-17 { --balloon-color: #E9C9AF; --balloon-dark: #D5AC8B; }
+.balloon-18 { --balloon-color: #A6AD91; --balloon-dark: #899477; }
+.balloon-19 { --balloon-color: #C87555; --balloon-dark: #AD6045; }
+
+/* SMALL POSITION VARIATIONS */
+
+.balloon-01 { transform: translateY(28px) rotate(-5deg); }
+.balloon-02 { transform: translateY(0) rotate(3deg); }
+.balloon-03 { transform: translateY(35px) rotate(-3deg); }
+.balloon-04 { transform: translateY(8px) rotate(4deg); }
+.balloon-05 { transform: translateY(30px) rotate(-4deg); }
+.balloon-06 { transform: translateY(2px) rotate(3deg); }
+.balloon-07 { transform: translateY(27px) rotate(-2deg); }
+.balloon-08 { transform: translateY(0) rotate(4deg); }
+.balloon-09 { transform: translateY(33px) rotate(-4deg); }
+.balloon-10 { transform: translateY(4px) rotate(2deg); }
+.balloon-11 { transform: translateY(28px) rotate(-3deg); }
+.balloon-12 { transform: translateY(1px) rotate(4deg); }
+.balloon-13 { transform: translateY(30px) rotate(-3deg); }
+.balloon-14 { transform: translateY(5px) rotate(3deg); }
+.balloon-15 { transform: translateY(32px) rotate(-4deg); }
+.balloon-16 { transform: translateY(0) rotate(3deg); }
+.balloon-17 { transform: translateY(28px) rotate(-3deg); }
+.balloon-18 { transform: translateY(3px) rotate(4deg); }
+.balloon-19 { transform: translateY(26px) rotate(-3deg); }
+
+/* STAND */
+
+.balloon-stand {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  margin-top: -35px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  z-index: 0;
+}
+
+.stand-ribbons {
+  width: 130px;
+  height: 65px;
+  border-left: 1px solid #A6AD91;
+  border-right: 1px solid #A6AD91;
+  border-bottom: 1px solid #A6AD91;
+  border-radius: 0 0 50% 50%;
+  opacity: 0.7;
+}
+
+.stand-neck {
+  width: 22px;
+  height: 37px;
+  background: #A6AD91;
+  border-radius: 0 0 4px 4px;
+}
+
+.stand-base {
+  width: 155px;
+  height: 13px;
+  background: #555C43;
+  border-radius: 50%;
+  box-shadow: 0 5px 8px rgba(65, 53, 38, 0.15);
+}
+
+/* CLOSING TEXT */
+
+.wishes-closing {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  line-height: 1.6;
+  text-align: center;
+  color: #555C43;
+  margin: 35px auto 50px;
+  max-width: 450px;
+}
+
+/* NAVIGATION */
+
+.wishes-page .page-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+}
+
+.wishes-page .nav-button {
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.wishes-page .previous {
+  margin-right: auto;
+}
+
+.wishes-page .next {
+  margin-left: auto;
+}
+
+/* FOOTER */
+
+.wishes-footer {
+  text-align: center;
+  color: #8C7966;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 45px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .wishes-container {
+    width: calc(100% - 24px);
+    padding-top: 24px;
+  }
+
+  .wishes-intro {
+    padding: 42px 0 25px;
+  }
+
+  .wishes-intro h1 {
+    font-size: 36px;
+  }
+
+  .wishes-subtitle {
+    font-size: 13px;
+  }
+
+  .balloon-bouquet {
+    min-height: 420px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .wish-balloon {
+    width: 20%;
+    flex-basis: 20%;
+    height: 135px;
+    margin-left: -3px;
+    margin-right: -3px;
+  }
+
+  .balloon-shape {
+    width: 100%;
+    max-width: 85px;
+    height: 90px;
+  }
+
+  .balloon-number {
+    font-size: 11px;
+  }
+
+  .balloon-string {
+    height: 48px;
+  }
+
+  .balloon-stand {
+    margin-top: -20px;
+  }
+
+  .wishes-closing {
+    font-size: 17px;
+    padding: 0 10px;
+  }
+
+  .wishes-page .nav-button {
+    width: auto;
+    padding: 14px 12px;
+  }
+}
