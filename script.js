@@ -26,3 +26,30 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+document.addEventListener("DOMContentLoaded", () => {
+
+  const envelopes = document.querySelectorAll(".envelope-card");
+
+  envelopes.forEach((envelope) => {
+
+    envelope.addEventListener("click", () => {
+
+      const isOpen = envelope.classList.contains("is-open");
+
+      // Close the other letters first
+      envelopes.forEach((item) => {
+        item.classList.remove("is-open");
+        item.setAttribute("aria-expanded", "false");
+      });
+
+      // Toggle the selected letter
+      if (!isOpen) {
+        envelope.classList.add("is-open");
+        envelope.setAttribute("aria-expanded", "true");
+      }
+
+    });
+
+  });
+
+});
