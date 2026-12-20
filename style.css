@@ -1791,3 +1791,73 @@ footer {
     padding: 14px 12px;
   }
 }
+/* OPEN BALLOON */
+
+.wish-balloon.is-floating {
+  z-index: 30;
+  transform: translateY(-125px) rotate(0deg);
+}
+
+.wish-balloon.is-floating .balloon-shape {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(230px, 72vw);
+  max-width: none;
+  height: min(250px, 78vw);
+}
+
+.wish-balloon.is-floating .balloon-number {
+  display: none;
+}
+
+.wish-balloon.is-floating .balloon-message {
+  position: absolute;
+  inset: 20% 12% 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  opacity: 1;
+  padding: 5px;
+  text-align: center;
+}
+
+.wish-english {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #26364F;
+}
+
+.wish-persian {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #26364F;
+  direction: rtl;
+}
+
+.wish-balloon.is-floating .balloon-string {
+  height: 95px;
+}
+
+@media (max-width: 600px) {
+  .wish-balloon.is-floating {
+    transform: translateY(-105px) rotate(0deg);
+  }
+
+  .wish-balloon.is-floating .balloon-shape {
+    width: min(215px, 72vw);
+    height: min(235px, 78vw);
+  }
+
+  .wish-english {
+    font-size: 11px;
+  }
+
+  .wish-persian {
+    font-size: 10px;
+  }
+}
