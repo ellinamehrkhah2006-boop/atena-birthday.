@@ -1861,3 +1861,516 @@ footer {
     font-size: 10px;
   }
 }
+
+/* =====================================
+   PAGE 06 — A WORLD IN HER SHAPE
+===================================== */
+
+.exhibition-page {
+  min-height: 100vh;
+  background: #481D2C;
+  color: #F7EBDD;
+  padding: 28px 7%;
+  overflow: hidden;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* HEADER */
+
+.exhibition-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #EFB77F;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(239,183,127,.3);
+}
+
+.edition-number {
+  font-family: "Playfair Display", serif;
+}
+
+/* INTRO */
+
+.exhibition-intro {
+  text-align: center;
+  padding: 75px 10px 65px;
+}
+
+.chapter-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #EFB77F;
+  margin-bottom: 22px;
+}
+
+.exhibition-intro h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 6vw, 65px);
+  font-weight: 400;
+  margin: 0 0 18px;
+  color: #F7EBDD;
+}
+
+.exhibition-subtitle {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+  color: #EFB77F;
+}
+
+.exhibition-instruction {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #D8C1B5;
+  margin-top: 30px;
+}
+
+/* GALLERY */
+
+.gallery {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 65px 24px;
+  align-items: start;
+}
+
+.artwork {
+  min-width: 0;
+  text-align: center;
+}
+
+.artwork-01 { grid-column: 1 / 5; margin-top: 20px; }
+.artwork-02 { grid-column: 7 / 11; margin-top: 100px; }
+.artwork-03 { grid-column: 2 / 6; margin-top: 15px; }
+.artwork-04 { grid-column: 8 / 12; margin-top: 90px; }
+.artwork-05 { grid-column: 1 / 5; margin-top: 10px; }
+.artwork-06 { grid-column: 7 / 12; margin-top: 90px; }
+.artwork-07 { grid-column: 2 / 6; margin-top: 20px; }
+.artwork-08 { grid-column: 8 / 12; margin-top: 100px; }
+.artwork-09 { grid-column: 4 / 10; margin-top: 25px; }
+
+.artwork-01 .ornate-frame,
+.artwork-05 .ornate-frame,
+.artwork-08 .ornate-frame {
+  aspect-ratio: 4 / 5;
+}
+
+.artwork-02 .ornate-frame,
+.artwork-04 .ornate-frame,
+.artwork-07 .ornate-frame {
+  aspect-ratio: 5 / 4;
+}
+
+.artwork-03 .ornate-frame,
+.artwork-06 .ornate-frame,
+.artwork-09 .ornate-frame {
+  aspect-ratio: 4 / 5;
+}
+
+/* GOLD FRAMES */
+
+.ornate-frame {
+  width: 100%;
+  padding: 10px;
+  background:
+    linear-gradient(135deg, #F5D99A, #A87532 35%, #EAC77F 55%, #8C5C27 80%, #EBCB8A);
+  border: 2px solid #D6AD65;
+  box-shadow:
+    0 0 0 3px #5C3925,
+    0 0 0 5px #D9B66E,
+    0 15px 35px rgba(0,0,0,.35);
+  position: relative;
+}
+
+.ornate-frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,239,190,.7);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.artwork-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #26364F;
+}
+
+/* ARTWORK IMAGES */
+
+.artwork-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: #26364F;
+}
+
+.artwork-image-01 {
+  background-image: url("images/girl-with-pearl-earring.jpg");
+}
+
+.artwork-image-02 {
+  background-image: url("images/snowfall-silence.jpg");
+}
+
+.artwork-image-03 {
+  background-image: url("images/sunrise-over-sea.jpg");
+}
+
+.artwork-image-04 {
+  background-image: url("images/late-night.jpg");
+}
+
+.artwork-image-05 {
+  background-image: url("images/silk-golden-threads.jpg");
+}
+
+.artwork-image-06 {
+  background-image: url("images/first-embrace.jpg");
+}
+
+.artwork-image-07 {
+  background-image: url("images/piano.jpg");
+}
+
+.artwork-image-08 {
+  background-image: url("images/rainbow-after-storm.jpg");
+}
+
+.artwork-image-09 {
+  background-image: url("images/samantha-sweeting.jpg");
+}
+
+/* VELVET CURTAINS */
+
+.velvet-curtain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(120,105,155,.18), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      #111A35 0px,
+      #202D50 9px,
+      #101A35 18px,
+      #293657 27px,
+      #111A35 36px
+    );
+
+  box-shadow:
+    inset 12px 0 20px rgba(0,0,0,.25),
+    inset -12px 0 20px rgba(0,0,0,.25),
+    inset 0 -15px 25px rgba(0,0,0,.25);
+
+  transition:
+    transform 1.5s cubic-bezier(.65,0,.35,1),
+    opacity 1.5s ease;
+
+  transform-origin: bottom;
+}
+
+.velvet-curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255,255,255,.25) 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 55%, rgba(255,255,255,.2) 0 1px, transparent 2px),
+    radial-gradient(circle at 45% 80%, rgba(255,255,255,.2) 0 1px, transparent 2px);
+  background-size: 65px 65px;
+  opacity: .6;
+}
+
+.velvet-curtain.is-open {
+  transform: translateY(-102%);
+  pointer-events: none;
+}
+
+/* CAPTIONS */
+
+.artwork-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: #EFB77F;
+}
+
+.artwork-caption span {
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+}
+
+.artwork-caption p {
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-style: italic;
+  margin: 0;
+}
+
+/* DESCRIPTIONS */
+
+.artwork-description {
+  display: none;
+  text-align: center;
+  padding: 20px 8px;
+  animation: exhibitReveal .7s ease both;
+}
+
+.artwork.revealed .artwork-description {
+  display: block;
+}
+
+.artwork-description h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #F1CC8D;
+  margin-bottom: 12px;
+}
+
+.artwork-description p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #F7EBDD;
+}
+
+.artwork-description .persian-text {
+  font-family: "Vazirmatn", sans-serif;
+  direction: rtl;
+  color: #EBCBAE;
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+/* FINAL EXHIBIT */
+
+.artwork-final {
+  grid-column: 2 / 12;
+  margin: 65px 0 30px;
+}
+
+.final-frame {
+  padding: 16px;
+  background:
+    linear-gradient(135deg, #F8E3B1, #A87532, #EBCB8A, #8C5C27);
+}
+
+.final-artwork {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, #394563, #18213C 75%);
+}
+
+.final-message {
+  max-width: 600px;
+  padding: 35px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.artwork-final.revealed .final-message {
+  opacity: 1;
+}
+
+.final-number {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  color: #EFB77F;
+  margin-bottom: 25px;
+}
+
+.final-message h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 400;
+  color: #F7EBDD;
+  line-height: 1.4;
+}
+
+.final-message p {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.8;
+  color: #EFB77F;
+}
+
+.final-message .persian-text {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  color: #F7EBDD;
+  direction: rtl;
+}
+
+.final-caption {
+  margin-top: 25px;
+}
+
+/* REVEAL ANIMATION */
+
+@keyframes exhibitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* NAVIGATION */
+
+.page-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 90px 0 55px;
+}
+
+.nav-button {
+  text-decoration: none;
+  color: #F7EBDD;
+  border: 1px solid #D6AD65;
+  padding: 13px 28px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s ease;
+}
+
+.nav-button:hover {
+  background: #D6AD65;
+  color: #481D2C;
+}
+
+.exhibition-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(239,183,127,.3);
+  padding-top: 20px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #EFB77F;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .exhibition-page {
+    padding: 20px 18px;
+  }
+
+  .exhibition-intro {
+    padding: 55px 5px 45px;
+  }
+
+  .exhibition-intro h1 {
+    font-size: 38px;
+  }
+
+  .exhibition-subtitle {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 42px 12px;
+  }
+
+  .artwork-01 { grid-column: 1 / 4; margin-top: 0; }
+  .artwork-02 { grid-column: 4 / 7; margin-top: 55px; }
+  .artwork-03 { grid-column: 1 / 4; margin-top: 0; }
+  .artwork-04 { grid-column: 4 / 7; margin-top: 45px; }
+  .artwork-05 { grid-column: 1 / 4; margin-top: 0; }
+  .artwork-06 { grid-column: 4 / 7; margin-top: 45px; }
+  .artwork-07 { grid-column: 1 / 4; margin-top: 0; }
+  .artwork-08 { grid-column: 4 / 7; margin-top: 45px; }
+  .artwork-09 { grid-column: 2 / 6; margin-top: 5px; }
+
+  .artwork-caption {
+    gap: 5px;
+    margin-top: 13px;
+  }
+
+  .artwork-caption p {
+    font-size: 11px;
+  }
+
+  .artwork-description {
+    padding: 12px 2px;
+  }
+
+  .artwork-description h3 {
+    font-size: 16px;
+  }
+
+  .artwork-description p {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .artwork-description .persian-text {
+    font-size: 10px;
+  }
+
+  .artwork-final {
+    grid-column: 1 / 7;
+    margin-top: 35px;
+  }
+
+  .final-artwork {
+    min-height: 330px;
+  }
+
+  .final-message {
+    padding: 20px;
+  }
+
+  .final-message p {
+    font-size: 14px;
+  }
+
+  .final-message .persian-text {
+    font-size: 12px;
+  }
+
+  .page-navigation {
+    gap: 12px;
+    margin-top: 60px;
+  }
+
+  .nav-button {
+    padding: 12px 20px;
+  }
+
+  .exhibition-footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
