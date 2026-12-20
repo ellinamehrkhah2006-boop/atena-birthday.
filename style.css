@@ -418,3 +418,238 @@ footer {
   transform: translateY(-10px);
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
+/* =================================
+   MEET THE GIRL — PAGE 02
+================================= */
+
+.meet-page {
+  background: #E9DDCD;
+  color: #26364F;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.meet-container {
+  max-width: 850px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 35px 55px;
+  background: #F7EBDD;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(65,53,38,.10);
+}
+
+.meet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #D9C9B5;
+  color: #26364F;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.back-home {
+  color: #26364F;
+  text-decoration: none;
+}
+
+.meet-intro {
+  padding: 65px 0 45px;
+}
+
+.meet-eyebrow {
+  color: #C87555;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.meet-title {
+  margin-top: 16px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 75px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  color: #26364F;
+}
+
+.meet-title span {
+  color: #C87555;
+  font-style: italic;
+}
+
+.meet-subtitle {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #26364F;
+  line-height: 1.8;
+}
+
+.intro-divider {
+  display: flex;
+  justify-content: center;
+  margin: 35px 0;
+  color: #C87555;
+  font-size: 22px;
+}
+
+.meet-letter {
+  max-width: 680px;
+  margin: auto;
+}
+
+.english-copy {
+  margin-bottom: 20px;
+  color: #26364F;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.persian-translation {
+  margin-top: 35px;
+  padding: 28px;
+  border-right: 2px solid #C87555;
+  background: rgba(239,183,127,.13);
+  color: #26364F;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 13px;
+  line-height: 2.5;
+}
+
+.persian-translation p {
+  margin-bottom: 18px;
+}
+
+.persian-translation p:last-child {
+  margin-bottom: 0;
+}
+
+/* Qualities */
+
+.qualities-section {
+  padding: 55px 0 65px;
+  border-top: 1px solid #D9C9B5;
+}
+
+.qualities-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.qualities-heading h2 {
+  margin: 13px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: #26364F;
+}
+
+.qualities-heading > p:last-child {
+  color: #26364F;
+  font-size: 11px;
+}
+
+/* Envelope grid */
+
+.envelopes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 65px 35px;
+}
+
+.envelope-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  color: #26364F;
+}
+
+.envelope-number {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: #26364F;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 175px;
+  perspective: 800px;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: auto 0 0;
+  height: 115px;
+  z-index: 2;
+  background: var(--envelope-color);
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 105px;
+  z-index: 3;
+  background: var(--flap-color);
+  clip-path: polygon(0 0, 100% 0, 50% 95%);
+  transform-origin: top center;
+  transition: transform .65s ease;
+}
+
+.letter-paper {
+  position: absolute;
+  left: 7%;
+  bottom: 8px;
+  width: 86%;
+  min-height: 145px;
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+  background: #FFFCF6;
+  color: #26364F;
+  box-shadow: 0 3px 12px rgba(50,40,30,.10);
+  transition: transform .75s cubic-bezier(.2,.8,.2,1),
+              z-index .1s;
+}
+
+.letter-paper strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.fa-title {
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #26364F;
+}
+
+.letter-description {
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
