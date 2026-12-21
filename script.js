@@ -112,8 +112,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
 /* =====================================
-   PAGE 06 — EXHIBITION INTERACTIONS
+   PAGE 06 — EXHIBITION SLIDER
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -122,25 +123,137 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!exhibition) return;
 
-  const artworks = exhibition.querySelectorAll(".artwork");
+  const viewport = exhibition.querySelector(".slider-viewport");
+  const track = exhibition.querySelector(".slider-track");
+  const slides = Array.from(exhibition.querySelectorAll(".slide"));
 
-  artworks.forEach((artwork) => {
+  const previousButton = exhibition.querySelector(".previous-button");
+  const nextButton = exhibition.querySelector(".next-button");
+  const counter = exhibition.querySelector(".slider-counter");
+  const dots = Array.from(exhibition.querySelectorAll(".slider-dot"));
 
-    const curtain = artwork.querySelector(".velvet-curtain");
+  if (!viewport || !track || slides.length === 0) return;
+
+  let currentIndex = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  function resetSlides() {
+    slides.forEach((slide) => {
+      slide.classList.remove("revealed");
+
+      const curtain = slide.querySelector(".velvet-curtain");
+
+      if (curtain) {
+        curtain.classList.remove("is-open");
+        curtain.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function updateSlider() {
+
+    track.style.transform =
+      `translateX(-${currentIndex * 100}%)`;
+
+    counter.textContent =
+      `${String(currentIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+
+    previousButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex === slides.length - 1;
+
+    dots.forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentIndex);
+      dot.setAttribute(
+        "aria-current",
+        index === currentIndex ? "true" : "false"
+      );
+    });
+  }
+
+  function goToSlide(index) {
+
+    if (index < 0 || index >= slides.length) return;
+    if (index === currentIndex) return;
+
+    resetSlides();
+
+    currentIndex = index;
+
+    updateSlider();
+  }
+
+  previousButton.addEventListener("click", () => {
+    goToSlide(currentIndex - 1);
+  });
+
+  nextButton.addEventListener("click", () => {
+    goToSlide(currentIndex + 1);
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      goToSlide(index);
+    });
+  });
+
+  /* CURTAIN REVEAL */
+
+  slides.forEach((slide) => {
+
+    const curtain = slide.querySelector(".velvet-curtain");
 
     if (!curtain) return;
 
     curtain.addEventListener("click", () => {
 
-      if (artwork.classList.contains("revealed")) return;
+      if (slide !== slides[currentIndex]) return;
+      if (slide.classList.contains("revealed")) return;
 
       curtain.classList.add("is-open");
-      artwork.classList.add("revealed");
+      slide.classList.add("revealed");
 
       curtain.setAttribute("aria-expanded", "true");
 
     });
 
   });
+
+  /* MOBILE SWIPE */
+
+  viewport.addEventListener("touchstart", (event) => {
+
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+
+  }, { passive: true });
+
+  viewport.addEventListener("touchend", (event) => {
+
+    const touchEndX = event.changedTouches[0].screenX;
+    const touchEndY = event.changedTouches[0].screenY;
+
+    const differenceX = touchEndX - touchStartX;
+    const differenceY = touchEndY - touchStartY;
+
+    if (
+      Math.abs(differenceX) < 50 ||
+      Math.abs(differenceX) < Math.abs(differenceY)
+    ) {
+      return;
+    }
+
+    if (differenceX < 0) {
+      goToSlide(currentIndex + 1);
+    } else {
+      goToSlide(currentIndex - 1);
+    }
+
+  }, { passive: true });
+
+  /* INITIAL STATE */
+
+  resetSlides();
+  updateSlider();
 
 });
